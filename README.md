@@ -43,13 +43,4 @@ The app is deployed on Netlify: https://etiqa-mfe-githubrepos.netlify.app/
 - To avoid duplicate parallel requests the project includes a small in-flight dedupe in `src/services/githubApi.js`.
 - Dark mode uses Tailwind's `class` strategy; toggling adds/removes the `dark` class on `<html>`.
 
-## Possible improvements
 
-- Use React Query or SWR for caching, retries, and background refetching.
-- Add more accessible controls for filtering (language, minimum stars).
-- Add unit/integration tests for core flows.
-
-## License & credits
-
-- Bootstrapped with Create React App.
-- Icons: lucide-react. Tailwind CSS for styling.
