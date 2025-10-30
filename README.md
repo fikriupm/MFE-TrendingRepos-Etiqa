@@ -33,6 +33,10 @@ Open http://localhost:3000 in your browser.
 - Toggle the theme with the sun/moon button — the preference is saved.
 - Scroll down to trigger infinite loading. If automatic loading misbehaves, use the "Load more" button.
 
+## Live demo
+
+The app is deployed on Netlify: https://etiqa-mfe-githubrepos.netlify.app/
+
 ## Developer notes
 
 - The GitHub API endpoint used is: `https://api.github.com/search/repositories?q=created:>YYYY-MM-DD&sort=stars&order=desc&page=N&per_page=30`.
