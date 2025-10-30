@@ -1,11 +1,5 @@
 import { useState, useEffect } from 'react';
 
-/**
- * Hook that returns a short "time ago" string (e.g. '4s', '2m', '3h', '1d') and
- * updates automatically over time.
- * @param {string|null} isoTimestamp - ISO timestamp string
- * @returns {string} short time-ago string
- */
 export default function useTimeAgo(isoTimestamp) {
   const [label, setLabel] = useState('');
 

@@ -2,11 +2,6 @@ import React from 'react';
 import { Sun, Moon } from 'lucide-react';
 import useTimeAgo from '../hooks/useTimeAgo';
 
-/**
- * Header component displaying app title and date info
- * @param {Object} props
- * @param {string} props.startDate - Start date for repository search
- */
 const Header = ({ startDate, currentDate, repoCount, onRefresh, lastUpdated, onToggleTheme, isDark, selectedDate, maxDate, onDateChange }) => {
   const lastUpdatedLabel = useTimeAgo(lastUpdated);
   return (

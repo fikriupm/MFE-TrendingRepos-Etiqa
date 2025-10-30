@@ -1,11 +1,6 @@
 import React from 'react';
 import { AlertCircle } from 'lucide-react';
 
-/**
- * Error message component with icon
- * @param {Object} props
- * @param {string} props.message - Error message to display
- */
 const ErrorMessage = ({ message }) => {
   return (
     <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6 flex items-start gap-3 dark:bg-red-900 dark:border-red-700">

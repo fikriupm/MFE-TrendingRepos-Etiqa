@@ -1,12 +1,3 @@
-/**
- * Fetch GitHub repositories based on creation date
- * @param {string} date - Start date for repository creation
- * @param {number} page - Page number for pagination
- * @param {number} perPage - Number of results per page
- * @returns {Promise<Object>} API response with repositories
- * @throws {Error} When API request fails
- */
-// module-level map to keep promises of in-flight requests
 const inFlight = new Map();
 
 export const fetchGitHubRepos = async (date, page = 1, perPage = 30) => {

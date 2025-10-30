@@ -1,8 +1,5 @@
 import React from 'react';
 
-/**
- * Loading spinner component with animation
- */
 const LoadingSpinner = () => {
   return (
     <div className="flex justify-center items-center py-8">

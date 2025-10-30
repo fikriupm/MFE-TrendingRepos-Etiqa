@@ -3,12 +3,6 @@ import { Star, User, Copy } from 'lucide-react';
 import { formatNumber } from '../utils/formatUtils';
 import { formatTimeAgo } from '../utils/dateUtils';
 
-/**
- * Repository card component displaying repo information
- * @param {Object} props
- * @param {Object} props.repo - Repository data
- * @param {Function} props.innerRef - Ref for infinite scroll
- */
 const RepoCard = ({ repo, innerRef }) => {
   return (
     <div

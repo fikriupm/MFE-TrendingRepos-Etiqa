@@ -1,8 +1,5 @@
 import React from 'react';
 
-/**
- * Simple skeleton placeholder for a repository card
- */
 const RepoSkeleton = () => {
   return (
     <div className="bg-white rounded-lg shadow-sm border border-gray-200 animate-pulse dark:bg-gray-800 dark:border-gray-700">

@@ -1,30 +1,16 @@
-// ============================================
-// FILE: src/utils/dateUtils.js
-// ============================================
-/**
- * Get current date in YYYY-MM-DD format
- * @returns {string} Today's date
- */
 export const getCurrentDate = () => {
   const today = new Date();
   return today.toISOString().split('T')[0];
 };
 
-/**
- * Calculate the date 10 days before today
- * @returns {string} Date 10 days ago in YYYY-MM-DD format
- */
+// Calculate the date 10 days before today
 export const getDateTenDaysAgo = () => {
   const date = new Date();
   date.setDate(date.getDate() - 10);
   return date.toISOString().split('T')[0];
 };
 
-/**
- * Format date for display (e.g., "October 30, 2025")
- * @param {string} dateString - Date in YYYY-MM-DD format
- * @returns {string} Formatted date string
- */
+// Format date for display (e.g., "October 30, 2025")
 export const formatDateForDisplay = (dateString) => {
   const date = new Date(dateString);
   return date.toLocaleDateString('en-US', { 
@@ -34,11 +20,8 @@ export const formatDateForDisplay = (dateString) => {
   });
 };
 
-/**
- * Format a timestamp into a short "time ago" string (e.g., '2d', '3h')
- * @param {string} dateString - ISO timestamp
- * @returns {string} short time ago
- */
+
+//  ormat a timestamp into a short "time ago" string (e.g., '2d', '3h')
 export const formatTimeAgo = (dateString) => {
   if (!dateString) return '';
   const then = new Date(dateString).getTime();
@@ -51,12 +34,8 @@ export const formatTimeAgo = (dateString) => {
   return `${Math.floor(diff / 86400)}d`;
 };
 
-/**
- * Return the date string for N days before the given dateString (YYYY-MM-DD)
- * @param {string} dateString - date in YYYY-MM-DD
- * @param {number} days - number of days to subtract
- * @returns {string} YYYY-MM-DD
- */
+
+//Return the date string for N days before the given dateString (YYYY-MM-DD)
 export const getDateBefore = (dateString, days) => {
   const date = new Date(dateString);
   date.setDate(date.getDate() - days);

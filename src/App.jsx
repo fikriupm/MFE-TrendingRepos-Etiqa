@@ -28,9 +28,7 @@ const App = () => {
   const formattedCurrentDate = formatDateForDisplay(selectedDate);
   const formattedStartDate = formatDateForDisplay(rawStartDate);
 
-  /**
-   * Load repositories from GitHub API
-   */
+  // Load repositories function
   const loadRepos = useCallback(async (pageNum, startDateParam = rawStartDate) => {
     if (loading) return;
     
@@ -38,7 +36,7 @@ const App = () => {
     setError(null);
 
     try {
-  const data = await fetchGitHubRepos(startDateParam, pageNum);
+      const data = await fetchGitHubRepos(startDateParam, pageNum);
       
       if (data.items.length === 0) {
         setHasMore(false);
@@ -47,12 +45,12 @@ const App = () => {
         setHasMore(data.items.length === 30);
       }
       setLastUpdated(new Date().toISOString());
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  }, [loading, rawStartDate]);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    }, [loading, rawStartDate]);
 
   // Initial load
   useEffect(() => {
@@ -111,9 +109,6 @@ const App = () => {
 
   const handleToggleTheme = () => setIsDark(v => !v);
 
-  /**
-   * Load next page of repositories
-   */
   const loadMore = useCallback(() => {
     const PER_PAGE = 30;
     const nextPage = Math.floor(repos.length / PER_PAGE) + 1;
