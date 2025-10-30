@@ -1,70 +1,51 @@
-# Getting Started with Create React App
+# Trending GitHub Repos (React)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This small React app lists the most-starred GitHub repositories created within the last 10 days. It was built for a coding challenge and includes a responsive UI, infinite scrolling, date selection, and dark mode.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- Infinite scroll: scroll near the bottom to load more results (with a "Load more" fallback button).
+- Select the "current" date (defaults to today) — the app will show repos created in the 10 days prior to that date.
+- Dark / light theme toggle (persisted to localStorage).
+- Repo cards show name, description, star count, owner avatar/username, primary language, and creation time (short "time ago").
+- Skeleton placeholders while loading additional pages and accessible loading/error UI.
 
-### `npm start`
+## Quick start
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+1. Install dependencies:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```powershell
+npm install
+```
 
-### `npm test`
+2. Run the dev server:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```powershell
+npm start
+```
 
-### `npm run build`
+Open http://localhost:3000 in your browser.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## How to use
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- The header contains a date picker (defaults to today). Choose a date to see the most-starred repos created in the 10 days before that date.
+- Click the Refresh button to reset the date to today and reload the latest results.
+- Toggle the theme with the sun/moon button — the preference is saved.
+- Scroll down to trigger infinite loading. If automatic loading misbehaves, use the "Load more" button.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Developer notes
 
-### `npm run eject`
+- The GitHub API endpoint used is: `https://api.github.com/search/repositories?q=created:>YYYY-MM-DD&sort=stars&order=desc&page=N&per_page=30`.
+- To avoid duplicate parallel requests the project includes a small in-flight dedupe in `src/services/githubApi.js`.
+- Dark mode uses Tailwind's `class` strategy; toggling adds/removes the `dark` class on `<html>`.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Possible improvements
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- Use React Query or SWR for caching, retries, and background refetching.
+- Add more accessible controls for filtering (language, minimum stars).
+- Add unit/integration tests for core flows.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## License & credits
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Bootstrapped with Create React App.
+- Icons: lucide-react. Tailwind CSS for styling.
