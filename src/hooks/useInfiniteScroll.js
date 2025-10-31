@@ -1,5 +1,6 @@
 import { useRef, useCallback } from 'react';
 
+// Custom hook for infinite scroll functionality using Intersection Observer
 export const useInfiniteScroll = (loading, hasMore, callback) => {
   const observer = useRef();
 

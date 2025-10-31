@@ -1,6 +1,7 @@
 import React from 'react';
 import { AlertCircle } from 'lucide-react';
 
+// This component displays an error message box when data fails to load
 const ErrorMessage = ({ message }) => {
   return (
     <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6 flex items-start gap-3 dark:bg-red-900 dark:border-red-700">
